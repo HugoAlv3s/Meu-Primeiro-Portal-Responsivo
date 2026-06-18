@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sinapse.IA — Portal sobre Inteligência Artificial</title>
+  <meta name="description" content="Portal educacional sobre Inteligência Artificial: o que é, onde é usada hoje e como começar a aprender.">
+
+  <!-- Fontes do Google Fonts: uma display (Space Grotesk), uma de texto (Inter)
+       e uma monoespaçada (JetBrains Mono) usada nas "anotações de esquema". -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- CSS externo, conforme exigido no trabalho -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="logo">Sinapse<span>.IA</span></a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu de navegação">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#video">Vídeo</a></li>
+          <li><a href="#ferramentas">Ferramentas</a></li>
+          <li><a href="#cadastro" class="nav-cta">Cadastre-se</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-text">
+          <p class="eyebrow">Esquema 01 — Visão geral</p>
+          <h1>A inteligência artificial, <span>desenhada como um circuito</span></h1>
+          <p class="lead">
+            Este portal explica IA do jeito que um esquema técnico explica uma máquina:
+            peça por peça, sem mistério. Você vai entender o que são os principais
+            conceitos, ver exemplos reais e descobrir onde a IA já está presente no
+            seu dia a dia.
+          </p>
+          <div class="hero-actions">
+            <a href="#cadastro" class="btn btn-primary">Quero aprender</a>
+            <a href="#video" class="btn btn-ghost">Ver vídeo</a>
+          </div>
+        </div>
+
+        <!-- Ilustração SVG própria (esquema de rede neural em estilo blueprint).
+             É decorativa, por isso aria-hidden="true". -->
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" role="img">
+            <!-- moldura e marcas de canto, estilo desenho técnico -->
+            <rect x="6" y="6" width="508" height="368" class="blueprint-frame"/>
+            <path d="M6 26 H40 M6 26 V60" class="corner-mark"/>
+            <path d="M514 26 H480 M514 26 V60" class="corner-mark"/>
+            <path d="M6 354 H40 M6 354 V320" class="corner-mark"/>
+            <path d="M514 354 H480 M514 354 V320" class="corner-mark"/>
+
+            <text x="24" y="44" class="svg-label svg-label-title">REDE NEURAL — ESQUEMA</text>
+
+            <!-- linha de medição com tiques, no topo -->
+            <line x1="60" y1="70" x2="460" y2="70" class="measure-line"/>
+            <line x1="60" y1="64" x2="60" y2="76" class="measure-tick"/>
+            <line x1="260" y1="64" x2="260" y2="76" class="measure-tick"/>
+            <line x1="460" y1="64" x2="460" y2="76" class="measure-tick"/>
+
+            <!-- conexões (sinapses): entrada -> oculta -> saída -->
+            <g class="synapses">
+              <line x1="80" y1="110" x2="260" y2="80"/>
+              <line x1="80" y1="110" x2="260" y2="190"/>
+              <line x1="80" y1="110" x2="260" y2="300"/>
+              <line x1="80" y1="210" x2="260" y2="80"/>
+              <line x1="80" y1="210" x2="260" y2="190"/>
+              <line x1="80" y1="210" x2="260" y2="300"/>
+              <line x1="80" y1="310" x2="260" y2="80"/>
+              <line x1="80" y1="310" x2="260" y2="190"/>
+              <line x1="80" y1="310" x2="260" y2="300"/>
+
+              <line x1="260" y1="80" x2="440" y2="155"/>
+              <line x1="260" y1="80" x2="440" y2="265"/>
+              <line x1="260" y1="190" x2="440" y2="155"/>
+              <line x1="260" y1="190" x2="440" y2="265"/>
+              <line x1="260" y1="300" x2="440" y2="155"/>
+              <line x1="260" y1="300" x2="440" y2="265"/>
+            </g>
+
+            <!-- pulso animado percorrendo uma sinapse (respeita prefers-reduced-motion no CSS) -->
+            <line x1="80" y1="210" x2="260" y2="190" class="synapse-pulse"/>
+
+            <!-- nós -->
+            <g class="nodes">
+              <circle cx="80" cy="110" r="9"/>
+              <circle cx="80" cy="210" r="9"/>
+              <circle cx="80" cy="310" r="9"/>
+
+              <circle cx="260" cy="80" r="9" class="node-hidden"/>
+              <circle cx="260" cy="190" r="9" class="node-hidden"/>
+              <circle cx="260" cy="300" r="9" class="node-hidden"/>
+
+              <circle cx="440" cy="155" r="9" class="node-output"/>
+              <circle cx="440" cy="265" r="9" class="node-output"/>
+            </g>
+
+            <text x="40" y="345" class="svg-label">CAMADA DE ENTRADA</text>
+            <text x="220" y="345" class="svg-label">CAMADA OCULTA</text>
+            <text x="395" y="345" class="svg-label">SAÍDA</text>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== COMO FUNCIONA ===================== -->
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <p class="eyebrow">Esquema 02 — Componentes</p>
+        <h2>Três peças que formam (quase) toda IA hoje</h2>
+
+        <div class="cards-grid">
+          <article class="card">
+            <p class="card-tag">Nó 01</p>
+            <h3>Machine Learning</h3>
+            <p>Em vez de receber regras prontas, o sistema aprende padrões a partir
+               de grandes quantidades de dados e melhora seu desempenho com a
+               experiência.</p>
+          </article>
+
+          <article class="card">
+            <p class="card-tag">Nó 02</p>
+            <h3>Deep Learning</h3>
+            <p>Uma forma de Machine Learning baseada em redes neurais com várias
+               camadas, como a representada no esquema acima — é a tecnologia por
+               trás do reconhecimento de imagens e voz.</p>
+          </article>
+
+          <article class="card">
+            <p class="card-tag">Nó 03</p>
+            <h3>Processamento de Linguagem Natural</h3>
+            <p>É o que permite que um sistema leia, entenda e gere texto em
+               linguagem humana — a base de assistentes como chatbots.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VÍDEO ===================== -->
+    <section id="video" class="section section-dark">
+      <div class="container">
+        <p class="eyebrow">Esquema 03 — Demonstração</p>
+        <h2>Veja a IA em ação</h2>
+        <p class="lead lead-dark">Um resumo rápido sobre o que é Inteligência Artificial,
+          para quem está começando a estudar o assunto.</p>
+
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/1_c_MA1F-vU"
+            title="Redes Neurais e Machine Learning — Nerdologia Tech"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FERRAMENTAS (imagem) ===================== -->
+    <section id="ferramentas" class="section">
+      <div class="container ferramentas-grid">
+
+        <figure class="ferramentas-figure">
+          <img
+            src="ia-ferramentas.svg"
+            alt="Esquema com quatro áreas de uso da IA conectadas a um nó central: assistentes de texto, geração de imagem, visão computacional e recomendação"
+            loading="lazy" width="480" height="360">
+          <figcaption>Ilustração própria — principais áreas de uso da IA hoje.</figcaption>
+        </figure>
+
+        <div class="ferramentas-text">
+          <p class="eyebrow">Esquema 04 — Caixa de ferramentas</p>
+          <h2>Onde a IA já está, hoje</h2>
+          <p>Você provavelmente já usou IA hoje sem perceber. Alguns dos usos
+             mais comuns no dia a dia:</p>
+          <ul class="tag-list">
+            <li>Assistentes de texto</li>
+            <li>Geração de imagem</li>
+            <li>Visão computacional</li>
+            <li>Sistemas de recomendação</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== CADASTRO (formulário) ===================== -->
+    <section id="cadastro" class="section section-dark">
+      <div class="container cadastro-grid">
+
+        <div class="cadastro-intro">
+          <p class="eyebrow">Esquema 05 — Junte-se</p>
+          <h2>Quer receber novidades sobre IA?</h2>
+          <p class="lead lead-dark">Cadastre seu nome e e-mail para acompanhar novos
+             conteúdos do Sinapse.IA. Os campos com * são obrigatórios.</p>
+        </div>
+
+        <form id="form-cadastro" novalidate>
+          <div class="campo">
+            <label for="nome">Nome *</label>
+            <input type="text" id="nome" name="nome" autocomplete="name">
+            <span class="erro" id="erro-nome" role="alert"></span>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" autocomplete="email">
+            <span class="erro" id="erro-email" role="alert"></span>
+          </div>
+
+          <div class="campo">
+            <label for="interesse">Área de interesse</label>
+            <select id="interesse" name="interesse">
+              <option value="geral">Geral</option>
+              <option value="ml">Machine Learning</option>
+              <option value="imagem">Geração de imagem</option>
+              <option value="chatbots">Chatbots</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Cadastrar</button>
+          <p id="sucesso-cadastro" class="sucesso" role="status" hidden></p>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER / CONTATO ===================== -->
+  <footer id="contato" class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="eyebrow">Esquema 06 — Contato</p>
+        <p class="logo logo-footer">Sinapse<span>.IA</span></p>
+        <p class="footer-text">Trabalho acadêmico desenvolvido para a disciplina de
+           Desenvolvimento Web — <span id="ano"></span>.</p>
+      </div>
+
+      <div class="contato-box">
+        <button id="btn-contato" class="btn btn-ghost-light" type="button"
+                aria-expanded="false" aria-controls="painel-contato">
+          Mostrar contatos
+        </button>
+        <div id="painel-contato" class="painel-contato" hidden>
+          <p>contato@sinapseia.com.br</p>
+          <p>@sinapse.ia</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS externo, conforme exigido no trabalho -->
+  <script src="script.js"></script>
+</body>
+</html>
